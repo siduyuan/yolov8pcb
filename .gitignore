@@ -43,12 +43,9 @@ runs/
 .DS_Store
 Thumbs.db
 
-# 旧版报告、过程审阅与详细版存档（仅本地保留，不作为终稿提交）
-report/详细版存档/
-report/*-精简版.docx
-report/*-精简版.pdf
-report/*-扩充版.docx
-report/*-扩充版.pdf
+# 报告目录只提交完整版与终稿 DOCX，不提交 PDF、PPT 或办公软件临时文件
+report/*.pdf
+report/*.pptx
 
 # 早期过程文档（仅本地存档）
 docs/历史材料/

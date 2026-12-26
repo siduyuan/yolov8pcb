@@ -8,7 +8,7 @@
 - 离线文件：[`offline/PCB缺陷检测工作台-离线版.html`](offline/PCB缺陷检测工作台-离线版.html)（约 72.5 MB，单文件自包含）
 - 服务端模块：[`server/yolov8_api.py`](server/yolov8_api.py)
 - 模型来源：`../delivery/best.pt`（100 轮实验第 79 轮最佳权重，未重新训练、未量化）
-- 报告中的系统章节：[`../report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.pdf`](../report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.pdf) 第 6 节（终稿）
+- 报告中的系统章节：[`../report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.docx`](../report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.docx) 第 6 节（终稿；report/ 仅保留完整版与终稿两份 DOCX）
 
 ## 1. 性能速览（真实 Chrome 159 + Playwright 自动化实测，2026-12-26）
 
@@ -49,7 +49,7 @@ web/
 │   ├── edge-live-result-top.png           # 用户本机真实 Microsoft Edge 点击样例后的桌面截图（结果/耗时）
 │   └── edge-live-result-details.png       # 同一真实桌面实测向下滚动：六类统计、明细、参数
 ├── e2e-test-report.json                   # 最新 Playwright 实测记录（服务端模式 + 离线回归）
-├── ../report/compression-study.json       # 150 张测试图的模拟压缩影响原始数据
+├── ../tools/report_builder/compression-study.json  # 150 张测试图的模拟压缩影响原始数据
 └── build-info.json                        # 产物大小与 SHA-256 清单
 ```
 
@@ -139,7 +139,7 @@ Nginx ssw.sdy20h.cn（2052/2053 CDN 回源）→ proxy_pass 127.0.0.1:60817
 
 ### 6.4 JPEG 压缩影响评估（为何改为无损）
 
-旧版仅在原图 >650 KB 时在浏览器用 Canvas 等比缩放（最长边≤2048）并 JPEG q90 压缩到 ≤650 KB。为回答“压缩影响大吗”，用同一服务端模块、同一 ONNX 权重对完整150张测试图进行模拟（`report/compression-study.json`）：
+旧版仅在原图 >650 KB 时在浏览器用 Canvas 等比缩放（最长边≤2048）并 JPEG q90 压缩到 ≤650 KB。为回答“压缩影响大吗”，用同一服务端模块、同一 ONNX 权重对完整150张测试图进行模拟（`tools/report_builder/compression-study.json`）：
 
 | 情景 | 图片数 | 参考框/输出框 | 匹配框 | 相对参考保留率 | 匹配框平均IoU | 匹配框置信度平均绝对差 | 平均坐标偏移 |
 |---|---:|---:|---:|---:|---:|---:|---:|

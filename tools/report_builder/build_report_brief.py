@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""生成《基于 YOLOv8 的 PCB 六类缺陷检测系统》16 页终稿 DOCX。
+"""生成《基于 YOLOv8 的 PCB 六类缺陷检测系统》终稿 DOCX。
 
-作者：思渡鸢（孙德勇，2023203754）
-运行环境：python-docx、Pillow（构建 DOCX）；PDF 由办公套件转换得到。
-用法：python report/build_report_brief.py
-说明：终稿采用连续排版，无目录域；图表素材在 report/assets/。
+作者：孙德勇（2023203754）
+运行环境：python-docx、Pillow（仅生成 DOCX）。
+用法：python tools/report_builder/build_report_brief.py
+说明：终稿采用连续排版，无目录域；图表素材在本目录 assets/，输出到 report/。
 """
 import json, os, re, sys
 from pathlib import Path
@@ -18,14 +18,11 @@ from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 REPORT = ROOT / "report"
-ASSETS = REPORT / "assets"
+ASSETS = HERE / "assets"
 DOCX_PATH = REPORT / "基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.docx"
-PDF_PATH = DOCX_PATH.with_suffix(".pdf")
-PAGE_MAP_PATH = REPORT / "page_map.json"
-TOC_ENTRIES_PATH = REPORT / "toc_entries.json"
-PAGE_MAP = json.loads(PAGE_MAP_PATH.read_text(encoding="utf-8")) if PAGE_MAP_PATH.exists() else {}
 
 # palette
 INK = RGBColor(0x16, 0x2E, 0x38)
@@ -42,7 +39,7 @@ LATIN = "Times New Roman"
 CONTENT_W = 15.6
 ONLINE_URL = "https://ssw.sdy20h.cn/yolov8/"
 GITHUB_URL = "https://github.com/siduyuan/yolov8pcb"
-AUTHOR_LINE = "思渡鸢（孙德勇，2023203754）"
+AUTHOR_LINE = "孙德勇"
 
 toc_entries = []
 
@@ -335,8 +332,8 @@ r = fp.add_run("  —"); set_run_fonts(r, cn=BODY_FONT_CN, latin=LATIN, size=9, 
 
 cp = doc.core_properties
 cp.title = "基于 YOLOv8 的 PCB 六类缺陷检测系统设计与实现——课程设计结项报告"
-cp.author = AUTHOR_LINE; cp.last_modified_by = AUTHOR_LINE; cp.subject = "课程设计（项目二）结项报告终稿"; cp.keywords = "YOLOv8, PCB缺陷检测, DeepPCB, 推理分辨率, ONNX Runtime, 思渡鸢"
-cp.comments = "终稿，2026-12-26。作者：思渡鸢（孙德勇，2023203754）。数值来自本项目真实训练日志、独立复测与浏览器端到端测试。"
+cp.author = AUTHOR_LINE; cp.last_modified_by = AUTHOR_LINE; cp.subject = "课程设计（项目二）结项报告终稿"; cp.keywords = "YOLOv8, PCB缺陷检测, DeepPCB, 推理分辨率, ONNX Runtime"
+cp.comments = "终稿，2026-12-26。作者：孙德勇（学号2023203754）。数值来自本项目真实训练日志、独立复测与浏览器端到端测试。"
 cp.category = "课程结项报告"
 
 
@@ -365,7 +362,7 @@ center("PCB 六类缺陷检测系统", 30, NAVY, True, before=0, after=8, cn=HEA
 center("设计与实现", 24, INK, True, before=0, after=14, cn=HEAD_FONT_CN, latin="Arial")
 center("数据集处理  ·  模型训练与评估  ·  Web 检测演示", 11.5, TEAL_DARK, False, before=0, after=6)
 sp = doc.add_paragraph(); sp.paragraph_format.space_after = Pt(0)
-info = [("作者署名", "思渡鸢（孙德勇）"), ("学　　号", "2023203754"), ("学　　院", "电子信息学院"), ("指导教师", "徐　滨"), ("完成日期", "2026 年 12 月")]
+info = [("学生姓名", "孙德勇"), ("学　　号", "2023203754"), ("学　　院", "电子信息学院"), ("指导教师", "徐　滨"), ("完成日期", "2026 年 12 月")]
 t = doc.add_table(rows=0, cols=2); t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
 for label, value in info:
     row = t.add_row(); row_no_split(row); c0, c1 = row.cells; c0.width = Cm(4.2); c1.width = Cm(7.2)
@@ -586,7 +583,7 @@ add_rich(_p, "（" + ONLINE_URL + "），手机和电脑浏览器均可直接打
 _p = bullet("**GitHub 仓库**：")
 add_link(_p, "GitHub 源码仓库", GITHUB_URL)
 add_rich(_p, "（" + GITHUB_URL + "）。")
-bullet("源码与实测记录：`web/src/`、`web/server/yolov8_api.py`、`web/e2e-test-report.json`、`web/README.md`；正式报告及图表：`report/`；压缩影响原始数据：`report/compression-study.json`。")
+bullet("源码与实测记录：`web/src/`、`web/server/yolov8_api.py`、`web/e2e-test-report.json`、`web/README.md`；报告终稿：`report/`；压缩影响原始数据与图表生成脚本：`tools/report_builder/`。")
 
 doc.save(str(DOCX_PATH))
 print("saved brief report", DOCX_PATH, DOCX_PATH.stat().st_size, "bytes")

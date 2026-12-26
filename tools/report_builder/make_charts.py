@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """生成终稿报告使用的数据图表（训练/分辨率/架构等）。
 
-作者：思渡鸢（孙德勇，2023203754）
-用法：python report/make_charts.py（需要 matplotlib、numpy）
+作者：孙德勇（2023203754）
+用法：python tools/report_builder/make_charts.py（需要 matplotlib、numpy）
 """
 from pathlib import Path
 import matplotlib

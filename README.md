@@ -29,11 +29,13 @@
 
 ## 二、最终交付物
 
-- **结项报告终稿（17 页）**：[DOCX](<report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.docx>) ｜ [PDF](<report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.pdf>)  
-  含数据与训练、640/768/960 结果、逐类与误差分析、无缺陷模板误报、系统架构、无损上传、压缩影响实测、真实 Edge 截图；文档内在线检测与 GitHub 均为可点击超链接，后面同时给出括号内文字网址。
+- **结项报告终稿（17 页，最终提交）**：[终稿 DOCX](<report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-终稿.docx>)，含数据与训练、640/768/960 结果、逐类与误差分析、无缺陷模板误报、系统架构、无损上传、压缩影响实测、真实 Edge 截图；文档内在线检测与 GitHub 均为可点击超链接，后面同时给出括号内文字网址。
+- **结项报告完整版（38 页，备查）**：[完整版 DOCX](<report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-完整版.docx>)，为前期较完整的版本，仅作过程备查，提交以终稿为准。
 - **离线检测工作台**：[web/offline/PCB缺陷检测工作台-离线版.html](web/offline/PCB缺陷检测工作台-离线版.html)（约 72.5 MB，自包含，双击打开）。
 - **在线检测工作台**：<https://ssw.sdy20h.cn/yolov8/>（已部署，可直接访问）。
-- **部署与实测说明**：[web/README.md](web/README.md)；机器可读实测：[web/e2e-test-report.json](web/e2e-test-report.json)；压缩影响原始数据：[report/compression-study.json](report/compression-study.json)。
+- **部署与实测说明**：[web/README.md](web/README.md)；机器可读实测：[web/e2e-test-report.json](web/e2e-test-report.json)；压缩影响原始数据：[tools/report_builder/compression-study.json](tools/report_builder/compression-study.json)。
+
+> `report/` 目录只保留上述**完整版与终稿两份 DOCX**，不提交 PDF、PPT 或旧版报告。
 
 ## 三、项目目录
 
@@ -70,13 +72,14 @@ PCB_Yolov8/
 │   ├── screenshots/           # 自动化与真实 Edge 截图
 │   ├── build-info.json / e2e-test-report.json
 │   └── README.md              # 架构、接口、无损上传、实测与部署
-├── report/                    # 终稿、图表素材、压缩实验与生成脚本
-│   ├── …-终稿.docx / .pdf      # 最终提交稿（17 页）
+├── report/                    # 只保留两份 Word 文档
+│   ├── …-终稿.docx             # 最终提交稿（17 页）
+│   └── …-完整版.docx           # 前期完整版（38 页，供备查）
+├── tools/report_builder/      # 报告构建支持（不在 report/ 内）
 │   ├── assets/                # 终稿全部图表
-│   ├── build_report_brief.py  # 终稿生成脚本（python-docx）
+│   ├── build_report_brief.py  # 终稿生成脚本（python-docx，仅输出 DOCX）
 │   ├── make_charts.py         # 报告图表生成脚本
-│   ├── compression-study.json # JPEG 压缩对检测影响的实验数据
-│   └── 版本说明.txt
+│   └── compression-study.json # JPEG 压缩对检测影响的实验数据
 └── docs/历史材料/              # 早期草稿与PPT，仅本地保留，不入 Git
 ```
 
@@ -117,8 +120,8 @@ python scripts/train_short.py         # 可选：40 轮关闭 mosaic/erasing 对
 
 ```bash
 python web/src/build_web.py          # 仅标准库；生成在线页与离线单 HTML
-python report/build_report_brief.py  # 需 python-docx、Pillow；生成终稿 DOCX
-# PDF 由 Word/WPS/办公套件导出；报告图表可用 python report/make_charts.py 生成（需 matplotlib、numpy）
+python tools/report_builder/build_report_brief.py  # 需 python-docx、Pillow；生成 report/ 终稿 DOCX
+# 报告图表可用 python tools/report_builder/make_charts.py 生成（需 matplotlib、numpy）
 ```
 
 ## 五、在线版实测摘要
