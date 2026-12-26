@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "online": {
+    "after_upload": {
+      "image": "PCB_demo_6classes.jpg",
+      "hasResult": false,
+      "detect_requests": 0,
+      "meta": "图像已载入 · 请点击「开始检测」",
+      "button_disabled": false
+    },
+    "after_click": {
+      "total": 6,
+      "elapsedMs": {
+        "preprocess": 24.6,
+        "inference": 416.5,
+        "postprocess": 0.9,
+        "total": 569.6
+      },
+      "detect_requests": 1
+    },
+    "after_slider_conf_0_90": {
+      "total": 2,
+      "detect_requests": 2
+    },
+    "sample_then_click": {
+      "sample": "00041142_test.jpg",
+      "before_click_hasResult": false,
+      "before_click_detect_requests": 2,
+      "after_click_total": 6,
+      "after_click_detect_requests": 3
+    },
+    "console_errors": [],
+    "failed_requests": []
+  },
+  "offline": {
+    "after_upload": {
+      "hasResult": false,
+      "detections": 0,
+      "button_disabled": false,
+      "meta": "图像已载入 · 请点击「开始检测」"
+    },
+    "after_click": {
+      "total": 6,
+      "elapsedMs": {
+        "preprocess": 8.6,
+        "inference": 1164.4,
+        "postprocess": 1.4,
+        "total": 1174.4
+      },
+      "wallMs": 1228.4
+    },
+    "console_errors": [],
+    "failed_requests": []
+  }
+}

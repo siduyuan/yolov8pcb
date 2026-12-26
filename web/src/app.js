@@ -23,7 +23,7 @@
     session: null, ready: false, loading: true, readyMs: 0,
     busy: false, pending: false, image: null, imageName: '', imageVersion: 0, imageObjectUrl: null,
     detections: [], hasResult: false, elapsed: null, lastConf: 0.25, lastIou: 0.70,
-    modelBytes: 0, debounce: null, autoRun: false,
+    modelBytes: 0, debounce: null,
     sourceBlob: null, sourceType: '', serverInfo: null, serverWallMs: 0, uploadMode: '', uploadBytes: 0, uploadChunks: 0
   };
   var el = {};
@@ -90,7 +90,7 @@
     el.sampleGrid.innerHTML = '';
     samples.forEach(function (s, idx) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'sample-btn'; b.title = '载入样例：' + s.label + '（点击后自动检测）';
+      b.type = 'button'; b.className = 'sample-btn'; b.title = '载入样例：' + s.label + '（载入后点击「开始检测」）';
       b.dataset.sampleIndex = String(idx);
       var im = document.createElement('img'); im.src = s.src; im.alt = s.label; im.draggable = false;
       var tx = document.createElement('span'); tx.textContent = s.label;
@@ -99,7 +99,6 @@
         if (state.busy) { toast('当前正在检测，请稍候…'); return; }
         Array.prototype.forEach.call(el.sampleGrid.children, function (x) { x.classList.remove('active'); });
         b.classList.add('active');
-        state.autoRun = true;
         loadImageFromSrc(s.src, s.filename, 'sample');
       });
       el.sampleGrid.appendChild(b);
@@ -315,7 +314,6 @@
     Array.prototype.forEach.call(el.sampleGrid.children, function (x) { x.classList.remove('active'); });
     el.fileInfo.textContent = '已载入 · ' + (file.name || customName || '图像') + ' · ' + fmtBytes(file.size);
     el.fileInfo.classList.add('has-file');
-    state.autoRun = true;
     loadImageFromSrc(url, customName || file.name || 'upload.png', 'upload');
   }
 
@@ -335,9 +333,9 @@
         }
         drawSource();
         resetResultForNewImage();
+        el.resultMeta.textContent = state.ready ? '图像已载入 · 请点击「开始检测」' : '图像已载入 · 模型就绪后请点击「开始检测」';
         syncButtons();
         resolve(true);
-        if (state.autoRun) { state.autoRun = true; if (state.ready) requestDetect(); else setModelState('loading', '图像已载入，等待模型就绪…', '模型加载后会自动开始检测'); }
       };
       img.onerror = function () { toast('图像解码失败：请换一张 JPG / PNG / WEBP 图像'); resolve(false); };
       img.src = src;
@@ -453,7 +451,7 @@
   // ------------------------------------------------------------------ 检测主流程
   function requestDetect() {
     if (!state.image) { toast('请先上传一张 PCB 图像，或点击上方测试样例'); return; }
-    if (!state.ready) { state.autoRun = true; toast('模型仍在加载，就绪后会自动检测'); return; }
+    if (!state.ready) { toast('模型仍在加载，请稍候再点击「开始检测」'); return; }
     if (state.busy) { state.pending = true; return; }
     detectCurrent();
   }
@@ -682,7 +680,6 @@
     var results = [];
     for (var k = 0; k < idxs.length; k++) {
       var s = samples[idxs[k]];
-      state.autoRun = false;
       var ok = await loadImageFromSrc(s.src, s.filename, 'sample');
       if (!ok) { results.push({ sample: s.filename, status: 'load_error' }); continue; }
       await detectCurrent();

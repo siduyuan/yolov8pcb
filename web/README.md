@@ -99,9 +99,9 @@ Nginx ssw.sdy20h.cn（2052/2053 CDN 回源）→ proxy_pass 127.0.0.1:60817
 
 `src/app.js` 是纯原生 JS，无框架、无构建依赖，按 `PCB_CONFIG.mode` 分支：
 
-- **server（在线版）**：启动只 `fetch('./api/health')`；点击/上传后 `prepareServerUpload` 返回原始 `state.sourceBlob`（不压缩），小图直接 POST，大图分片 POST 并显示“正在无损上传原图 n%…”；最终片返回检测 JSON，映射 `class_id/confidence/bbox` 到内部对象并用 Canvas 重绘。计时：总耗时=浏览器端到端（含上传/网络/服务端），预处理/推理/后处理三项=服务端返回，另记录 `serverWallMs`、`uploadMode/uploadBytes/uploadChunks`（JSON 导出也含这些字段）。
+- **server（在线版）**：启动只 `fetch('./api/health')`；点击/上传/样例仅载入图像，必须点击“开始检测”后才调用 `prepareServerUpload` 返回原始 `state.sourceBlob`（不压缩），小图直接 POST，大图分片 POST 并显示“正在无损上传原图 n%…”；最终片返回检测 JSON，映射 `class_id/confidence/bbox` 到内部对象并用 Canvas 重绘。计时：总耗时=浏览器端到端（含上传/网络/服务端），预处理/推理/后处理三项=服务端返回，另记录 `serverWallMs`、`uploadMode/uploadBytes/uploadChunks`（JSON 导出也含这些字段）。
 - **offline（离线版）**：保留完整原浏览器流水线：Letterbox→RGB/255→CHW→ORT Web WASM→[1,10,12096]解码→conf筛选→逐类NMS→坐标还原→Canvas。详见 `src/app.js`，此处不再赘述。
-- **共用 UI**：点击选择/拖拽/Ctrl+V粘贴；四个内置样例；conf 0.05–0.90 默认0.25、NMS IoU 0.30–0.90默认0.70，滑动自动重检；类别着色框+中文标签+置信度；六类统计卡、平均置信度、明细表、分项耗时；下载带框 PNG、导出 JSON；清空复位；响应式布局。
+- **共用 UI**：点击选择/拖拽/Ctrl+V粘贴或点击内置样例都只载入原图，**首次推理统一由“开始检测”按钮（或 Ctrl+Enter）触发**；已有结果后拖动 conf 0.05–0.90（默认0.25）或 NMS IoU 0.30–0.90（默认0.70）才自动重检；类别着色框+中文标签+置信度；六类统计卡、平均置信度、明细表、分项耗时；下载带框 PNG、导出 JSON；清空复位；响应式布局。
 - **自检**：URL 加 `?autotest=0` 或 `?autotest=all` 会载入样例并自动推理，把结果写入 `<html data-selftest>`；正常用户访问无影响。Console 可用 `window.PCB_APP` 查看 `state` / `exportPayload()`。
 
 ## 6. 最新端到端实测（Playwright 1.66 + Chrome 159，2026-12-26）
@@ -131,7 +131,7 @@ Nginx ssw.sdy20h.cn（2052/2053 CDN 回源）→ proxy_pass 127.0.0.1:60817
 
 ### 6.3 用户本机真实桌面 Microsoft Edge 操作截图
 
-除无头自动化外，按用户授权在本机可见的 Microsoft Edge 中打开 https://ssw.sdy20h.cn/yolov8/ ，通过桌面模拟鼠标点击底部「六类综合」样例（未使用脚本注入 DOM 点击），实际得到：
+除无头自动化外，按用户授权在本机可见的 Microsoft Edge 中打开 https://ssw.sdy20h.cn/yolov8/ ，通过桌面模拟鼠标点击底部「六类综合」样例（未使用脚本注入 DOM 点击）。这是修复“载入后自动推理”之前的历史实测：当时点击样例立即推理；修复后完成同样操作还需再点击“开始检测”。当时实际得到：
 
 - 界面显示“检测完成 · 检出 **6 处 · 649 ms**”，六类各1框；平均置信度 **88.1%**；分项：总耗时649 ms、预处理21 ms、ONNX推理417 ms、解码+NMS1 ms；后端“服务端 CPU · 6 线程”。
 - 真实窗口截图（浏览器地址栏与个人标签可见，收藏夹栏已临时隐藏并恢复）：`screenshots/edge-live-result-top.png`（结果区）、`screenshots/edge-live-result-details.png`（向下滚动后的六类统计、六条明细、参数区与底部说明）。两图已嵌入终稿报告图6-3、图6-4。
@@ -148,6 +148,21 @@ Nginx ssw.sdy20h.cn（2052/2053 CDN 回源）→ proxy_pass 127.0.0.1:60817
 | 1920×1920无损PNG（>650KB的31张）→旧规则 JPEG q90（全部≤650KB，中位369KB） | 31 | 261 / 260 | 260 | 99.62% | 0.9974 | 0.0012 | 0.071 px |
 
 结论：旧版高质量 q90 的影响很小（150张保留率99.43%，高分辨率子集99.62%，置信度变化约0.001–0.003）；强压缩 q50 有可测影响（保留率97.83%、IoU降至0.9155、置信度变化0.016）。且原始测试集150张文件全部≤650 KB（中位28.4 KB、最大130.2 KB），旧版也原本就直传未压缩，所以报告中的 mAP 从未受上传压缩影响。最终版本直接移除压缩，改用无损分片，更稳妥；代价是 >650KB 原图需要多个请求，端到端略长（1.45 MB示例约1.34 s）。
+
+### 6.5 手动“开始检测”按钮回归（最新修复）
+
+问题：上传或点击样例后，旧逻辑自动调用推理，导致“开始检测”按钮看起来没用。修复：删除上传/样例/粘贴路径中的自动推理触发；载入后只显示原图并提示“图像已载入 · 请点击「开始检测」”，按钮变为可点击；首次推理只能由“开始检测”按钮（或 Ctrl+Enter）触发。已有结果后拖动 conf/NMS IoU 滑块仍自动重检。
+
+真实 Chrome 回归（`web/tests/manual_trigger_regression.py`，结果 `web/manual-trigger-report.json`）：
+
+| 检查项 | 在线版 | 离线单 HTML |
+|---|---|---|
+| 上传 `demo/PCB_demo_6classes.jpg` 后等待 | `hasResult=false`，0 个框，`/api/detect` 请求数 **0**，按钮可用，提示“请点击「开始检测」” | 等待 1.8 s 后 `hasResult=false`、0 个框，按钮可用，同一提示 |
+| 点击“开始检测”后 | `/api/detect` 请求数变为1；输出6框六类各1，端到端569.6 ms（pre 24.6 / infer 416.5 / post 0.9） | 输出6框六类各1，端到端1174.4 ms（pre 8.6 / infer 1164.4 / post 1.4） |
+| 已有结果后拖 conf 0.25→0.90 | 自动重检发出第2次请求，结果为2框 | 同逻辑（本次只自动验证在线） |
+| 清空后点“六类综合”样例等待 | 不推理，`hasResult=false`，请求数仍为2，按钮可点击 | — |
+| 样例载入后再点“开始检测” | 发出第3次请求，输出6框 | — |
+| 控制台/页面错误、失败请求 | 均为0 | 均为0 |
 
 ## 7. 重新构建 / 更新部署
 

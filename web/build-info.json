@@ -14,8 +14,8 @@
   "online": [
     {
       "path": "web/online/index.html",
-      "bytes": 379544,
-      "sha256": "b39f4ac2c6b351d7a0855565b3efec6cbfd22f7a535f34b2dd42eff2aedee1ae"
+      "bytes": 379444,
+      "sha256": "477675684d415542ac94d2a91353f20201efc593829396cff10716d5651e4daf"
     },
     {
       "path": "web/online/assets/ort.wasm.min.js",
@@ -41,8 +41,8 @@
   "offline": [
     {
       "path": "web/offline/PCB缺陷检测工作台-离线版.html",
-      "bytes": 76065679,
-      "sha256": "2db9c73354a84b10d1e59e631354840ad79f61886c57e2b5779f18e0efd2214a"
+      "bytes": 76065579,
+      "sha256": "e1cf150798d17178e3fd59e0db38e5fbb237f4ef978456c1ff0cf2d6748dea9a"
     }
   ]
 }
