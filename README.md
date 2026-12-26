@@ -33,6 +33,7 @@
 - **结项报告完整版（38 页，备查）**：[完整版 DOCX](<report/基于YOLOv8的PCB六类缺陷检测系统结项报告-孙德勇-2023203754-完整版.docx>)，为前期较完整的版本，仅作过程备查，提交以终稿为准。
 - **离线检测工作台**：[web/offline/PCB缺陷检测工作台-离线版.html](web/offline/PCB缺陷检测工作台-离线版.html)（约 72.5 MB，自包含，双击打开）。
 - **在线检测工作台**：<https://ssw.sdy20h.cn/yolov8/>（已部署，可直接访问）。
+- **演示视频用测试图**：[demo/PCB_demo_6classes.jpg](demo/PCB_demo_6classes.jpg)（640×640，六类各 1 处；实际上传原图，预览见 [demo/README.md](demo/README.md)）。
 - **部署与实测说明**：[web/README.md](web/README.md)；机器可读实测：[web/e2e-test-report.json](web/e2e-test-report.json)；压缩影响原始数据：[tools/report_builder/compression-study.json](tools/report_builder/compression-study.json)。
 
 > `report/` 目录只保留上述**完整版与终稿两份 DOCX**，不提交 PDF、PPT 或旧版报告。
@@ -45,6 +46,10 @@ PCB_Yolov8/
 ├── LICENSE                    # GPL-3.0
 ├── NOTICE                     # 作者与第三方说明
 ├── .gitignore                 # 忽略权重/缓存/日志/旧稿/临时文件
+├── demo/                      # 演示视频用测试图、真实检测结果与带框预览
+│   ├── PCB_demo_6classes.jpg  # 上传这张原图（六类各1处）
+│   ├── …_annotated.png        # 实际推理结果预览（仅供核对，不用于上传）
+│   └── …_result.json          # 在线接口真实返回
 ├── scripts/                   # 数据准备与训练脚本（均标明作者）
 │   ├── prepare_dataset.py     # DeepPCB → YOLO 标签并固定种子 7:2:1 划分
 │   ├── train_baseline.py      # 10 轮基线（原 train.py，整理后更名）
