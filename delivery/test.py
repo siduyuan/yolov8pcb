@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """测试集评估脚本（交付版，相对路径，任意目录可直接运行）。
 
-用法：
-  python test.py             # 普通评估 + TTA + 置信度扫描（CPU 约 6-8 分钟）
-  python test.py --no-tta    # 跳过 TTA，只做普通评估 + 置信度扫描
-  python test.py --weights 其他权重.pt   # 指定其他权重
+作者：思渡鸢（孙德勇，2023203754）
+用法（在项目根目录）：
+  python delivery/test.py             # 普通评估 + TTA + 置信度扫描（CPU 约 6-8 分钟）
+  python delivery/test.py --no-tta    # 跳过 TTA，只做普通评估 + 置信度扫描
+  python delivery/test.py --weights 其他权重.pt   # 指定其他权重
 
 依赖：pip install ultralytics torch
 输出：控制台打印结果，summary.txt 保存在本目录 runs/eval_final/

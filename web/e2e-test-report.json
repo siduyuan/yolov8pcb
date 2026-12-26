@@ -1,0 +1,470 @@
+{
+  "online_server_lossless": {
+    "first_screen": [
+      {
+        "wall_ms": 580,
+        "readyMs": 154,
+        "resources": [
+          "api/health",
+          "ssw.sdy20h.cn/favicon.ico"
+        ]
+      },
+      {
+        "wall_ms": 498,
+        "readyMs": 205,
+        "resources": [
+          "api/health",
+          "ssw.sdy20h.cn/favicon.ico"
+        ]
+      },
+      {
+        "wall_ms": 481,
+        "readyMs": 132,
+        "resources": [
+          "api/health",
+          "ssw.sdy20h.cn/favicon.ico"
+        ]
+      }
+    ],
+    "selftest": {
+      "status": "ok",
+      "mode": "server",
+      "readyMs": 102,
+      "modelBytes": 44801036,
+      "results": [
+        {
+          "sample": "00041142_test.jpg",
+          "status": "ok",
+          "total": 6,
+          "counts": {
+            "open": 1,
+            "short": 1,
+            "mousebite": 1,
+            "spur": 1,
+            "copper": 1,
+            "pin-hole": 1
+          },
+          "conf": 0.25,
+          "iou": 0.7,
+          "elapsedMs": {
+            "pre": 24.5,
+            "infer": 412.2,
+            "post": 1,
+            "total": 569.4
+          },
+          "detections": [
+            [
+              "pin-hole",
+              0.926,
+              290,
+              68,
+              332,
+              112
+            ],
+            [
+              "copper",
+              0.909,
+              239,
+              301,
+              272,
+              339
+            ],
+            [
+              "spur",
+              0.8872,
+              154,
+              179,
+              186,
+              216
+            ],
+            [
+              "mousebite",
+              0.8751,
+              402,
+              382,
+              438,
+              409
+            ],
+            [
+              "open",
+              0.8617,
+              274,
+              446,
+              329,
+              490
+            ],
+            [
+              "short",
+              0.8266,
+              454,
+              404,
+              484,
+              468
+            ]
+          ]
+        },
+        {
+          "sample": "13000022_test.jpg",
+          "status": "ok",
+          "total": 11,
+          "counts": {
+            "open": 2,
+            "short": 2,
+            "mousebite": 1,
+            "spur": 2,
+            "copper": 2,
+            "pin-hole": 2
+          },
+          "conf": 0.25,
+          "iou": 0.7,
+          "elapsedMs": {
+            "pre": 17.1,
+            "infer": 441.8,
+            "post": 1.5,
+            "total": 620.9
+          },
+          "detections": [
+            [
+              "copper",
+              0.9112,
+              89,
+              321,
+              125,
+              351
+            ],
+            [
+              "open",
+              0.8943,
+              450,
+              290,
+              498,
+              320
+            ],
+            [
+              "mousebite",
+              0.8916,
+              528,
+              498,
+              566,
+              540
+            ],
+            [
+              "pin-hole",
+              0.8692,
+              342,
+              84,
+              371,
+              113
+            ],
+            [
+              "copper",
+              0.8582,
+              240,
+              70,
+              272,
+              97
+            ],
+            [
+              "spur",
+              0.8461,
+              168,
+              243,
+              204,
+              272
+            ],
+            [
+              "open",
+              0.8438,
+              398,
+              228,
+              435,
+              260
+            ],
+            [
+              "spur",
+              0.8294,
+              163,
+              73,
+              194,
+              99
+            ],
+            [
+              "short",
+              0.8147,
+              457,
+              62,
+              482,
+              115
+            ],
+            [
+              "pin-hole",
+              0.7994,
+              185,
+              27,
+              217,
+              53
+            ],
+            [
+              "short",
+              0.7961,
+              68,
+              71,
+              108,
+              104
+            ]
+          ]
+        },
+        {
+          "sample": "90100027_test.jpg",
+          "status": "ok",
+          "total": 11,
+          "counts": {
+            "open": 2,
+            "short": 5,
+            "mousebite": 1,
+            "spur": 1,
+            "copper": 1,
+            "pin-hole": 1
+          },
+          "conf": 0.25,
+          "iou": 0.7,
+          "elapsedMs": {
+            "pre": 41.8,
+            "infer": 444.3,
+            "post": 1.6,
+            "total": 667
+          },
+          "detections": [
+            [
+              "pin-hole",
+              0.9224,
+              122,
+              36,
+              157,
+              78
+            ],
+            [
+              "copper",
+              0.8975,
+              304,
+              184,
+              345,
+              246
+            ],
+            [
+              "mousebite",
+              0.8828,
+              151,
+              145,
+              193,
+              184
+            ],
+            [
+              "spur",
+              0.8398,
+              242,
+              547,
+              279,
+              580
+            ],
+            [
+              "open",
+              0.8056,
+              346,
+              242,
+              380,
+              278
+            ],
+            [
+              "open",
+              0.652,
+              318,
+              0,
+              349,
+              16
+            ],
+            [
+              "short",
+              0.6479,
+              499,
+              45,
+              578,
+              72
+            ],
+            [
+              "short",
+              0.6381,
+              0,
+              355,
+              15,
+              390
+            ],
+            [
+              "short",
+              0.3303,
+              593,
+              32,
+              628,
+              60
+            ],
+            [
+              "short",
+              0.2789,
+              319,
+              30,
+              349,
+              82
+            ],
+            [
+              "short",
+              0.2778,
+              547,
+              115,
+              588,
+              155
+            ]
+          ]
+        },
+        {
+          "sample": "20085164_test.jpg",
+          "status": "ok",
+          "total": 3,
+          "counts": {
+            "open": 0,
+            "short": 0,
+            "mousebite": 1,
+            "spur": 1,
+            "copper": 0,
+            "pin-hole": 1
+          },
+          "conf": 0.25,
+          "iou": 0.7,
+          "elapsedMs": {
+            "pre": 24.8,
+            "infer": 435.6,
+            "post": 0.7,
+            "total": 598.8
+          },
+          "detections": [
+            [
+              "pin-hole",
+              0.9148,
+              49,
+              579,
+              81,
+              606
+            ],
+            [
+              "mousebite",
+              0.8565,
+              43,
+              534,
+              80,
+              566
+            ],
+            [
+              "spur",
+              0.8396,
+              563,
+              562,
+              598,
+              596
+            ]
+          ]
+        }
+      ]
+    },
+    "wall_selftest": 3.08,
+    "sample0": {
+      "runtime": "ONNX Runtime 1.23.2 · CPUExecutionProvider · 6 threads",
+      "elapsedMs": {
+        "preprocess": 22.3,
+        "inference": 463,
+        "postprocess": 1,
+        "total": 573.7
+      },
+      "serverWallMs": 486.5,
+      "uploadMode": "direct-lossless",
+      "uploadBytes": 31052,
+      "uploadChunks": 1,
+      "totalDefects": 6,
+      "countsByClass": {
+        "open": 1,
+        "short": 1,
+        "mousebite": 1,
+        "spur": 1,
+        "copper": 1,
+        "pin-hole": 1
+      }
+    },
+    "slider": {
+      "conf025_total": 11,
+      "conf050_total": 8,
+      "conf050_elapsed": {
+        "preprocess": 25.5,
+        "inference": 434.4,
+        "postprocess": 1.2,
+        "total": 653.9
+      }
+    },
+    "big_upload": {
+      "original_bytes": 1449900,
+      "chunks": [
+        {
+          "size": 786432,
+          "type": "image/png",
+          "id": "upmy4gzekf99b0d89a1fdd887e23747b42",
+          "index": 0,
+          "total": 2
+        },
+        {
+          "size": 663468,
+          "type": "image/png",
+          "id": "upmy4gzekf99b0d89a1fdd887e23747b42",
+          "index": 1,
+          "total": 2
+        }
+      ],
+      "result_uploadMode": "chunked-lossless",
+      "uploadBytes": 1449900,
+      "uploadChunks": 2,
+      "elapsedMs": {
+        "preprocess": 103.8,
+        "inference": 532.7,
+        "postprocess": 0.4,
+        "total": 1339.2
+      },
+      "serverWallMs": 637.5,
+      "total": 0
+    },
+    "download": {
+      "png": "00041142_test_detected.png",
+      "png_bytes": 113126,
+      "json": "00041142_test_detections.json",
+      "total": 6,
+      "uploadMode": "direct-lossless"
+    },
+    "errors": [],
+    "failed": [],
+    "mobile": {
+      "iw": 390,
+      "sw": 390,
+      "cards": 6,
+      "rows": 6,
+      "badge": "在线版 · 服务端加速"
+    }
+  },
+  "offline_regression": {
+    "mode": "offline",
+    "total": 5,
+    "elapsedMs": {
+      "preprocess": 8.9,
+      "inference": 1394.6,
+      "postprocess": 1.9,
+      "total": 1405.4
+    },
+    "runtime": "ONNX Runtime Web 1.23.2 / WASM",
+    "errors": [],
+    "failed": []
+  }
+}

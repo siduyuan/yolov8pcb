@@ -1,39 +1,54 @@
-# Python
+# ============================================================================
+# 基于 YOLOv8 的 PCB 六类缺陷检测系统
+# 作者：思渡鸢（孙德勇，2023203754）
+# 仅将源码、文档、小型实测记录和最终交付页纳入版本库；
+# 大体积权重、训练缓存、日志、历史草稿与软件临时文件不入库。
+# ============================================================================
+
+# Python / 构建缓存
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.Python
 *.egg-info/
 .eggs/
-build/
-dist/
+
+# 本地虚拟环境与 IDE
 .venv/
 venv/
 env/
+.idea/
+.vscode/
+*.swp
+*.swo
 
-# 模型权重
+# 模型权重与大体积派生模型（本地保留用于训练/部署，不提交 Git）
 *.pt
 *.pth
 *.onnx
 *.engine
 *.torchscript
 
-# 数据集缓存（YOLO 训练缓存文件不入库）
+# 数据集缓存与临时标签缓存
 *.cache
 
-# 训练输出
+# 训练输出（本地仅保留主实验必要曲线、results.csv、args.yaml 与 best.pt；整目录不入库）
 runs/
 
-# 日志
+# 日志与临时文件
 *.log
-
-# 截图 / 临时文件
-.screenshots/
 *.tmp
+*.bak
+~$*
 .DS_Store
 Thumbs.db
 
-# IDE
-.idea/
-.vscode/
+# 旧版报告、过程审阅与详细版存档（仅本地保留，不作为终稿提交）
+report/详细版存档/
+report/*-精简版.docx
+report/*-精简版.pdf
+report/*-扩充版.docx
+report/*-扩充版.pdf
+
+# 早期过程文档（仅本地存档）
+docs/历史材料/

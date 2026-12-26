@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """YOLOv8s PCB 缺陷检测：分次增量训练（目标 100 轮，每次执行 20 轮，共 5 次）。
 
-用法：在项目根目录执行 python train_incremental.py
+作者：思渡鸢（孙德勇，2023203754）
+用法：在项目根目录执行 python scripts/train_incremental.py
 - 第 1 次：从 yolov8s.pt 从头训练，总计划 100 轮，本次只跑 20 轮
 - 第 2~5 次：自动从完整检查点续训，每次 20 轮
 - 已跑满 100 轮时再执行会直接提示已完成
@@ -22,7 +23,7 @@ from pathlib import Path
 import torch
 from ultralytics import YOLO
 
-ROOT = Path(r"d:\CodeForge\Project\TraePro\PCB_Yolov8")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "dataset" / "data.yaml"
 BASE_WEIGHTS = ROOT / "yolov8s.pt"
 PROJECT = ROOT / "runs"
@@ -165,7 +166,7 @@ def main():
     now = finished_epochs()
     print(f"\n[train] 本次会话结束，累计 {now}/{TOTAL_EPOCHS} 轮", flush=True)
     if now < TOTAL_EPOCHS:
-        print(f"[train] 请再次执行 python train_incremental.py（还剩 {TOTAL_EPOCHS - now} 轮）", flush=True)
+        print(f"[train] 请再次执行 python scripts/train_incremental.py（还剩 {TOTAL_EPOCHS - now} 轮）", flush=True)
     else:
         print(f"[train] 100 轮已全部完成，最优权重: {RUN_DIR / 'weights' / 'best.pt'}", flush=True)
 

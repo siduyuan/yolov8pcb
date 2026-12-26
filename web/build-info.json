@@ -1,0 +1,48 @@
+{
+  "version": "2026-12-26",
+  "runtime": {
+    "offline": "onnxruntime-web 1.23.2 (ort.wasm.min.js classic, single-thread WASM)",
+    "online": "sdyserver native onnxruntime 1.23.2 CPUExecutionProvider (6 threads)"
+  },
+  "source_weights": "delivery/best.pt (identical to runs/pcb_v8s_100/weights/best.pt)",
+  "onnx": {
+    "input": "images [1,3,768,768] float32 RGB 0..1",
+    "output": "output0 [1,10,12096]",
+    "opset": 12,
+    "size": 44801036
+  },
+  "online": [
+    {
+      "path": "web/online/index.html",
+      "bytes": 379544,
+      "sha256": "b39f4ac2c6b351d7a0855565b3efec6cbfd22f7a535f34b2dd42eff2aedee1ae"
+    },
+    {
+      "path": "web/online/assets/ort.wasm.min.js",
+      "bytes": 49926,
+      "sha256": "c6bc9f8e1d0ecc3983a57910e6a30b2230a512bcd2e0207cd64306459c3de7b4"
+    },
+    {
+      "path": "web/online/assets/ort-wasm-simd-threaded.mjs",
+      "bytes": 20321,
+      "sha256": "90a557d15c02bac4504d95b67f431d8594635ed2a0a62a7f2cd83d090ff91d3e"
+    },
+    {
+      "path": "web/online/assets/ort-wasm-simd-threaded.wasm",
+      "bytes": 11905541,
+      "sha256": "45eaee27761ad883742a8d4b8fce1538d60ce43b51adf1726fafccc59b8c1a15"
+    },
+    {
+      "path": "web/online/assets/pcb_yolov8s_768.onnx",
+      "bytes": 44801036,
+      "sha256": "0fdf57ac4578feac9199c648525e1037568e18855469f8e853eb41ba9e1546cc"
+    }
+  ],
+  "offline": [
+    {
+      "path": "web/offline/PCB缺陷检测工作台-离线版.html",
+      "bytes": 76065679,
+      "sha256": "2db9c73354a84b10d1e59e631354840ad79f61886c57e2b5779f18e0efd2214a"
+    }
+  ]
+}

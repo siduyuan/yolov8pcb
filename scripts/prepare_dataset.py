@@ -1,11 +1,17 @@
 # -*- coding: utf-8 -*-
-"""DeepPCB 数据预处理：bbox 转 YOLO 格式并划分 train/val/test = 7:2:1。"""
+"""DeepPCB 数据预处理：bbox 转 YOLO 格式并划分 train/val/test = 7:2:1。
+
+作者：思渡鸢（孙德勇，2023203754）
+用法：在项目根目录执行 `python scripts/prepare_dataset.py`。
+注意：会重建项目根目录下的 dataset/；原始 DeepPCB/ 不会被修改。
+"""
 import random
 import shutil
 from pathlib import Path
 
-SRC = Path(r"d:\CodeForge\Project\TraePro\PCB_Yolov8\DeepPCB\PCBData")
-DST = Path(r"d:\CodeForge\Project\TraePro\PCB_Yolov8\dataset")
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "DeepPCB" / "PCBData"
+DST = ROOT / "dataset"
 
 IMG_W = IMG_H = 640  # DeepPCB 全部为 640x640
 

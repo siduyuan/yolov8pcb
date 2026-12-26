@@ -1,4 +1,5 @@
 # PCB 缺陷检测数据集配置（交付版，相对路径）
+# 作者：思渡鸢（孙德勇，2023203754）
 path: .
 train: dataset/images/train
 val: dataset/images/val

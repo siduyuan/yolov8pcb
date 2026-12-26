@@ -1,0 +1,71 @@
+{
+  "elapsed_s": 98.7,
+  "jpEG_reencode_original_640": {
+    "q90": {
+      "name": "原图640 → RGB JPEG q90 重编码",
+      "images": 150,
+      "ref_boxes_total": 1058,
+      "var_boxes_total": 1054,
+      "matched_total": 1052,
+      "micro_recall_vs_ref": 0.994328922495274,
+      "micro_precision_vs_ref": 0.9981024667931688,
+      "macro_ref_recall_mean": 0.9959920634920635,
+      "macro_var_precision_mean": 0.9988425925925926,
+      "mean_iou_matched": 0.9914931257832266,
+      "mean_abs_conf_diff_matched": 0.0029377212250712237,
+      "mean_abs_coord_diff_px_matched": 0.08119066822066846,
+      "images_same_box_count": 143,
+      "images_any_box_count_change": 7,
+      "images_max_abs_conf_diff_gt_005": 10,
+      "bytes_variant_median": 39122.5
+    },
+    "q50": {
+      "name": "原图640 → RGB JPEG q50 强压缩",
+      "images": 150,
+      "ref_boxes_total": 1058,
+      "var_boxes_total": 1053,
+      "matched_total": 1035,
+      "micro_recall_vs_ref": 0.9782608695652174,
+      "micro_precision_vs_ref": 0.9829059829059829,
+      "macro_ref_recall_mean": 0.9837453102453102,
+      "macro_var_precision_mean": 0.9874842194842195,
+      "mean_iou_matched": 0.9155282152584353,
+      "mean_abs_conf_diff_matched": 0.01617058048618049,
+      "mean_abs_coord_diff_px_matched": 0.8496838723313721,
+      "images_same_box_count": 119,
+      "images_any_box_count_change": 31,
+      "images_max_abs_conf_diff_gt_005": 39,
+      "bytes_variant_median": 24336.0
+    }
+  },
+  "highres_gt650KB": {
+    "subset_images": 31,
+    "png_bytes_median": 848159,
+    "png_bytes_max": 1570970,
+    "jpeg_q90_bytes_median": 369430,
+    "jpeg_q90_bytes_max": 583025,
+    "agreement": {
+      "name": "1920无损PNG → 旧前端规则JPEG q90（≤650KB）",
+      "images": 31,
+      "ref_boxes_total": 261,
+      "var_boxes_total": 260,
+      "matched_total": 260,
+      "micro_recall_vs_ref": 0.9961685823754789,
+      "micro_precision_vs_ref": 1.0,
+      "macro_ref_recall_mean": 0.9959677419354839,
+      "macro_var_precision_mean": 1.0,
+      "mean_iou_matched": 0.9974258367727115,
+      "mean_abs_conf_diff_matched": 0.0011745053870860335,
+      "mean_abs_coord_diff_px_matched": 0.07057022010247674,
+      "images_same_box_count": 30,
+      "images_any_box_count_change": 1,
+      "images_max_abs_conf_diff_gt_005": 0,
+      "bytes_variant_median": 369430
+    }
+  },
+  "original": {
+    "images": 150,
+    "bytes_median": 28434.0,
+    "bytes_max": 130205
+  }
+}

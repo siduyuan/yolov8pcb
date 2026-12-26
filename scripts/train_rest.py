@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """一次性跑完剩余训练轮次（从当前检查点续训到 100 轮）。
 
+作者：思渡鸢（孙德勇，2023203754）
 与 train_incremental.py 的区别：本脚本不设「每次 20 轮」的 stop，
 而是直接续训到 TOTAL_EPOCHS，适合挂机一次跑完。
 
-用法：python train_rest.py
+用法：在项目根目录执行 python scripts/train_rest.py
 
 崩溃安全：
 - 每轮结束自动保存 last.pt（ultralytics 自动）
